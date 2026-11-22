@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Virtual Aquarium</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        #aquarium {
+            height: 300px;
+            background: lightblue;
+            border: 5px solid navy;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .fish {
+            position: absolute;
+            font-size: 35px;
+            animation: swim 5s linear infinite alternate;
+        }
+
+        @keyframes swim {
+            from { left: 0; }
+            to { left: 80%; }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Virtual Aquarium 🐠</h2>
+
+    <div id="aquarium"></div>
+    <br>
+
+    <button onclick="addFish()">Add Fish</button>
+
+    <script>
+        function addFish() {
+            let fish = document.createElement("div");
+
+            fish.innerHTML = "🐠";
+            fish.className = "fish";
+
+            fish.style.top = Math.random() * 230 + "px";
+            fish.style.animationDuration =
+                (3 + Math.random() * 4) + "s";
+
+            document.getElementById("aquarium").appendChild(fish);
+        }
+    </script>
+
+</body>
+</html

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Diary</title>
+</head>
+<body>
+
+    <h2>My Digital Diary 📔</h2>
+
+    <textarea id="diary" rows="8" cols="40"
+    placeholder="Write about your day..."></textarea>
+
+    <br><br>
+
+    <button onclick="saveDiary()">Save Entry</button>
+    <button onclick="loadDiary()">Load Entry</button>
+    <button onclick="clearDiary()">Clear</button>
+
+    <p id="message"></p>
+
+    <script>
+        function saveDiary() {
+            let entry = document.getElementById("diary").value;
+
+            localStorage.setItem("myDiary", entry);
+
+            document.getElementById("message").innerText =
+                "Diary saved successfully!";
+        }
+
+        function loadDiary() {
+            let entry = localStorage.getItem("myDiary");
+
+            document.getElementById("diary").value =
+                entry || "";
+
+            document.getElementById("message").innerText =
+                entry ? "Entry loaded!" : "No saved entry found.";
+        }
+
+        function clearDiary() {
+            localStorage.removeItem("myDiary");
+
+            document.getElementById("diary").value = "";
+
+            document.getElementById("message").innerText =
+                "Diary entry cleared!";
+        }
+
+        loadDiary();
+    </script>
+
+</body>
+</html>

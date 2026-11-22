@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reaction Tester</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        #box {
+            background: gray;
+            color: white;
+            padding: 60px;
+            margin: 30px;
+            cursor: pointer;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Reaction Time Tester ⚡</h2>
+
+    <div id="box" onclick="react()">
+        Click Start!
+    </div>
+
+    <button onclick="startGame()">Start</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        let startTime;
+        let timer;
+        let ready = false;
+
+        function startGame() {
+            clearTimeout(timer);
+
+            ready = false;
+
+            let box = document.getElementById("box");
+
+            box.style.background = "gray";
+            box.innerText = "Wait for green...";
+
+            document.getElementById("result").innerText = "";
+
+            timer = setTimeout(function() {
+                box.style.background = "green";
+                box.innerText = "CLICK NOW!";
+                startTime = Date.now();
+                ready = true;
+            }, 2000 + Math.random() * 3000);
+        }
+
+        function react() {
+            let box = document.getElementById("box");
+
+            if (ready) {
+                let reaction = Date.now() - startTime;
+
+                document.getElementById("result").innerText =
+                    "Your reaction time: " + reaction + " ms";
+
+                ready = false;
+                box.innerText = "Try Again!";
+            } else {
+                clearTimeout(timer);
+                box.innerText = "Too early! Start again.";
+                box.style.background = "red";
+                ready = false;
+            }
+        }
+    </script>
+
+</body>
+</html>

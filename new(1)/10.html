@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Tracker</title>
+</head>
+<body>
+
+    <h2>How are you feeling today?</h2>
+
+    <button onclick="saveMood('Happy 😊')">Happy</button>
+    <button onclick="saveMood('Sad 😢')">Sad</button>
+    <button onclick="saveMood('Excited 🤩')">Excited</button>
+    <button onclick="saveMood('Relaxed 😌')">Relaxed</button>
+
+    <h3>My Mood History</h3>
+    <ul id="history"></ul>
+
+    <script>
+        let moods = JSON.parse(localStorage.getItem("moods")) || [];
+
+        function saveMood(mood) {
+            let today = new Date().toLocaleDateString();
+
+            moods.push({
+                date: today,
+                mood: mood
+            });
+
+            localStorage.setItem("moods", JSON.stringify(moods));
+
+            showMoods();
+        }
+
+        function showMoods() {
+            let list = document.getElementById("history");
+
+            list.innerHTML = "";
+
+            moods.forEach(function(item) {
+                let li = document.createElement("li");
+
+                li.innerText = item.date + " - " + item.mood;
+
+                list.appendChild(li);
+            });
+        }
+
+        showMoods();
+    </script>
+
+</body>
+</html>

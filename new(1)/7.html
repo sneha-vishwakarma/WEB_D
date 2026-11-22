@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memory Game</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        #game {
+            display: grid;
+            grid-template-columns: repeat(4, 70px);
+            gap: 10px;
+            justify-content: center;
+        }
+
+        button {
+            height: 70px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Memory Matching Game</h2>
+    <p>Find all matching pairs!</p>
+
+    <div id="game"></div>
+    <h3 id="message"></h3>
+
+    <script>
+        let emojis = ["🍎", "🍌", "🍇", "🍒",
+                      "🍎", "🍌", "🍇", "🍒"];
+
+        emojis.sort(() => Math.random() - 0.5);
+
+        let first = null;
+        let second = null;
+        let lock = false;
+        let matches = 0;
+
+        emojis.forEach((emoji, index) => {
+            let card = document.createElement("button");
+
+            card.innerText = "?";
+
+            card.onclick = function() {
+                if (lock || card.innerText !== "?") return;
+
+                card.innerText = emoji;
+
+                if (first === null) {
+                    first = card;
+                } else {
+                    second = card;
+                    lock = true;
+
+                    if (first.innerText === second.innerText) {
+                        matches++;
+                        first = null;
+                        second = null;
+                        lock = false;
+
+                        if (matches === 4) {
+                            document.getElementById("message").innerText =
+                                "Congratulations! You won 🎉";
+                        }
+                    } else {
+                        setTimeout(function() {
+                            first.innerText = "?";
+                            second.innerText = "?";
+
+                            first = null;
+                            second = null;
+                            lock = false;
+                        }, 800);
+                    }
+                }
+            };
+
+            document.getElementById("game").appendChild(card);
+        });
+    </script>
+
+</body>
+</html>
