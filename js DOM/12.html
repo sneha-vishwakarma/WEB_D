@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Remove Element</title>
+</head>
+<body>
+    <h2>Remove Paragraph</h2>
+
+    <p id="para">This paragraph will be removed.</p>
+
+    <button onclick="removeText()">Remove</button>
+
+    <script>
+        function removeText() {
+            let element = document.getElementById("para");
+            element.remove();
+        }
+    </script>
+</body>
+</html>
