@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Date and Time</title>
+</head>
+<body>
+    <h2>Current Date and Time</h2>
+
+    <button onclick="showDate()">Show Date</button>
+
+    <p id="date"></p>
+
+    <script>
+        function showDate() {
+            let today = new Date();
+            document.getElementById("date").textContent =
+                today.toLocaleString();
+        }
+    </script>
+</body>
+</html>
