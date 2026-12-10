@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Visibility</title>
+</head>
+<body>
+    <h2>Password Field</h2>
+
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="togglePassword()">Show / Hide</button>
+
+    <script>
+        function togglePassword() {
+            let pass = document.getElementById("password");
+
+            if (pass.type === "password") {
+                pass.type = "text";
+            } else {
+                pass.type = "password";
+            }
+        }
+    </script>
+</body>
+</html>
