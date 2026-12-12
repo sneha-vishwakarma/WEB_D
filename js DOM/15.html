@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Typing Speed Test</title>
+</head>
+<body>
+
+    <h2>Typing Speed Tester</h2>
+
+    <p id="sentence">
+        JavaScript makes websites interactive.
+    </p>
+
+    <textarea id="input" placeholder="Start typing..."
+              oninput="checkTyping()"></textarea>
+
+    <h3 id="result">Time: 0 seconds</h3>
+
+    <script>
+        let startTime = null;
+        let finished = false;
+
+        function checkTyping() {
+
+            let input = document.getElementById("input").value;
+            let sentence = document.getElementById("sentence").innerText;
+
+            if (finished) return;
+
+            if (startTime === null && input.length > 0) {
+                startTime = Date.now();
+            }
+
+            if (startTime !== null) {
+
+                let seconds = Math.floor((Date.now() - startTime) / 1000);
+
+                if (input === sentence) {
+                    finished = true;
+
+                    document.getElementById("result").innerHTML =
+                        "Completed in " + seconds + " seconds!";
+                }
+                else {
+                    document.getElementById("result").innerHTML =
+                        "Time: " + seconds + " seconds";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
