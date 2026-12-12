@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Discount Calculator</title>
+</head>
+<body>
+
+    <h2>Shopping Discount Calculator</h2>
+
+    <input type="number" id="price" placeholder="Enter price">
+
+    <select id="discount">
+        <option value="10">10% Discount</option>
+        <option value="20">20% Discount</option>
+        <option value="30">30% Discount</option>
+        <option value="50">50% Discount</option>
+    </select>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function calculate() {
+
+            let price = Number(document.getElementById("price").value);
+            let discount = Number(document.getElementById("discount").value);
+
+            if (price <= 0) {
+                alert("Enter a valid price");
+                return;
+            }
+
+            let saved = price * discount / 100;
+            let finalPrice = price - saved;
+
+            document.getElementById("result").innerHTML =
+                "Original Price: ₹" + price +
+                "<br>Discount: ₹" + saved +
+                "<br>Final Price: ₹" + finalPrice;
+        }
+    </script>
+
+</body>
+</html>
