@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Application</title>
+</head>
+<body>
+
+    <h2>JavaScript Quiz</h2>
+
+    <h3 id="question"></h3>
+
+    <div id="options"></div>
+
+    <h3 id="result"></h3>
+
+    <button id="next" onclick="nextQuestion()" disabled>
+        Next Question
+    </button>
+
+    <script>
+        let questions = [
+            {
+                question: "Which language is used for web page styling?",
+                options: ["HTML", "CSS", "Java", "Python"],
+                answer: "CSS"
+            },
+            {
+                question: "Which language makes websites interactive?",
+                options: ["CSS", "HTML", "JavaScript", "SQL"],
+                answer: "JavaScript"
+            },
+            {
+                question: "Which tag is used for a paragraph?",
+                options: ["<h1>", "<p>", "<div>", "<br>"],
+                answer: "<p>"
+            }
+        ];
+
+        let index = 0;
+        let score = 0;
+        let answered = false;
+
+        function showQuestion() {
+
+            answered = false;
+
+            document.getElementById("next").disabled = true;
+
+            let q = questions[index];
+
+            document.getElementById("question").innerHTML =
+                q.question;
+
+            let output = "";
+
+            q.options.forEach(function(option) {
+
+                output += `<button onclick="checkAnswer(this)"
+                           data-value="${option.replaceAll('"', '&quot;')}">
+                           ${option}</button><br><br>`;
+            });
+
+            document.getElementById("options").innerHTML = output;
+
+            document.getElementById("result").innerHTML =
+                "Question " + (index + 1) + " of " + questions.length;
+        }
+
+        function checkAnswer(button) {
+
+            if (answered) return;
+
+            answered = true;
+
+            let selected = button.dataset.value;
+
+            if (selected === questions[index].answer) {
+                score++;
+                document.getElementById("result").innerHTML =
+                    "Correct Answer!";
+            }
+            else {
+                document.getElementById("result").innerHTML =
+                    "Wrong Answer! Correct: " + questions[index].answer;
+            }
+
+            document.getElementById("next").disabled = false;
+        }
+
+        function nextQuestion() {
+
+            index++;
+
+            if (index < questions.length) {
+                showQuestion();
+            }
+            else {
+                document.getElementById("question").innerHTML =
+                    "Quiz Completed!";
+
+                document.getElementById("options").innerHTML = "";
+
+                document.getElementById("result").innerHTML =
+                    "Your Score: " + score + "/" + questions.length;
+
+                document.getElementById("next").style.display = "none";
+            }
+        }
+
+        showQuestion();
+    </script>
+
+</body>
+</html>
