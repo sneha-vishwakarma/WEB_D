@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table Search</title>
+</head>
+<body>
+
+    <h2>Student Search</h2>
+
+    <input type="text" id="search" placeholder="Search student">
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Name</th>
+            <th>Course</th>
+        </tr>
+        <tr>
+            <td>Rahul</td>
+            <td>CSE</td>
+        </tr>
+        <tr>
+            <td>Priya</td>
+            <td>IT</td>
+        </tr>
+        <tr>
+            <td>Aman</td>
+            <td>ECE</td>
+        </tr>
+    </table>
+
+    <script>
+        let search = document.getElementById("search");
+
+        search.addEventListener("keyup", function() {
+            let value = search.value.toLowerCase();
+            let rows = document.querySelectorAll("table tr");
+
+            rows.forEach(function(row, index) {
+                if (index === 0) return;
+
+                let name = row.cells[0].innerText.toLowerCase();
+
+                row.style.display = name.includes(value) ? "" : "none";
+            });
+        });
+    </script>
+
+</body>
+</html>
