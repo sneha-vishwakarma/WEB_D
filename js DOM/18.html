@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Progress Bar</title>
+    <style>
+        .container {
+            width: 300px;
+            background: lightgray;
+            margin: 20px auto;
+        }
+
+        #bar {
+            width: 0%;
+            height: 25px;
+            background: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Progress Bar</h2>
+
+    <div class="container">
+        <div id="bar"></div>
+    </div>
+
+    <p id="result">0%</p>
+    <button onclick="increase()">Increase Progress</button>
+
+    <script>
+        let progress = 0;
+
+        function increase() {
+            if (progress < 100) {
+                progress += 10;
+            }
+
+            document.getElementById("bar").style.width = progress + "%";
+            document.getElementById("result").innerHTML = progress + "%";
+        }
+    </script>
+
+</body>
+</html>
