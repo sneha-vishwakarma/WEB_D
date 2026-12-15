@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modal Popup</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+        .modal {
+            display: none;
+            background: lightblue;
+            padding: 30px;
+            width: 250px;
+            margin: 30px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Modal Popup</h2>
+    <button onclick="openPopup()">Open Popup</button>
+
+    <div class="modal" id="popup">
+        <h3>Hello!</h3>
+        <p>This is a popup message.</p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+
+    <script>
+        function openPopup() {
+            document.getElementById("popup").style.display = "block";
+        }
+
+        function closePopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
