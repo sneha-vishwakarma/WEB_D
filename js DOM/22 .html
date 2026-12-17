@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select All Checkboxes</title>
+</head>
+<body>
+
+    <h2>Select All Checkboxes</h2>
+
+    <input type="checkbox" id="selectAll" onclick="selectAll()">
+    <label>Select All</label>
+
+    <br><br>
+
+    <input type="checkbox" class="item"> HTML
+    <br>
+    <input type="checkbox" class="item"> CSS
+    <br>
+    <input type="checkbox" class="item"> JavaScript
+    <br>
+    <input type="checkbox" class="item"> Python
+
+    <script>
+        function selectAll() {
+            let main = document.getElementById("selectAll");
+            let items = document.querySelectorAll(".item");
+
+            items.forEach(function(item) {
+                item.checked = main.checked;
+            });
+        }
+    </script>
+
+</body>
+</html>
