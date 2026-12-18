@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Current Time</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 100px;
+        }
+
+        h1 {
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Digital Clock</h2>
+    <h1 id="clock"></h1>
+
+    <script>
+        function showTime() {
+            let now = new Date();
+
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+
+            let period = hours >= 12 ? "PM" : "AM";
+
+            hours = hours % 12 || 12;
+
+            hours = String(hours).padStart(2, "0");
+            minutes = String(minutes).padStart(2, "0");
+            seconds = String(seconds).padStart(2, "0");
+
+            document.getElementById("clock").innerHTML =
+                hours + ":" + minutes + ":" + seconds + " " + period;
+        }
+
+        setInterval(showTime, 1000);
+        showTime();
+    </script>
+
+</body>
+</html>
